@@ -2,36 +2,151 @@
   "username": "o0WhiteFox0o",
   "name": "Nguyễn Hồng Sơn",
   "role": "Làm web, game và công cụ 3D",
-  "bubbles": ["Ủa, ghé chơi hả?", "Vô đây ngồi nè!", "Học 5 phút hông?"],
+  "bubbles": [
+    "Ủa, ghé chơi hả?",
+    "Oh hey, you came!",
+    "Học 5 phút hông?",
+    "Got 5 minutes?"
+  ],
   "about": {
     "word": "Sơn",
     "ipa": "/səːn/",
-    "kind": "danh từ",
+    "kind": "danh từ · noun",
     "senses": [
       "Người dựng Cowdi English cùng cả nhóm.",
       "Người làm web, game Unity và add-on Blender."
     ],
     "example": "“Sơn ơi, con bò biết nói rồi nè!”",
-    "footer": "Đã ghi vào sổ tay"
+    "footer": "Đã ghi vào sổ tay · Saved to notebook",
+    "sensesEn": [
+      "The one building Cowdi English with the team.",
+      "A maker of web apps, Unity games and Blender add-ons."
+    ],
+    "exampleEn": "“Sơn, the cow can talk now!”"
   },
-  "growth": [0, 50, 200, 500, 1000],
+  "growth": [
+    0,
+    50,
+    200,
+    500,
+    1000
+  ],
   "stack": [
-    ["React", "React"], ["JavaScript", "Javascript"], ["TypeScript", "Typescript"], ["Node.js", "Nodedotjs"],
-    ["Express", "Express"], ["MySQL", "Mysql"], ["Vite", "Vite"], ["Three.js", "Threedotjs"],
-    ["Unity", "Unity"], ["C#", ""], ["Blender", "Blender"], ["Python", "Python"],
-    ["Rust", "Rust"], ["Kotlin", "Kotlin"], ["Swift", "Swift"], ["Git", "Git"]
+    [
+      "React",
+      "React"
+    ],
+    [
+      "JavaScript",
+      "Javascript"
+    ],
+    [
+      "TypeScript",
+      "Typescript"
+    ],
+    [
+      "Node.js",
+      "Nodedotjs"
+    ],
+    [
+      "Express",
+      "Express"
+    ],
+    [
+      "MySQL",
+      "Mysql"
+    ],
+    [
+      "Vite",
+      "Vite"
+    ],
+    [
+      "Three.js",
+      "Threedotjs"
+    ],
+    [
+      "Unity",
+      "Unity"
+    ],
+    [
+      "C#",
+      ""
+    ],
+    [
+      "Blender",
+      "Blender"
+    ],
+    [
+      "Python",
+      "Python"
+    ],
+    [
+      "Rust",
+      "Rust"
+    ],
+    [
+      "Kotlin",
+      "Kotlin"
+    ],
+    [
+      "Swift",
+      "Swift"
+    ],
+    [
+      "Git",
+      "Git"
+    ]
   ],
   "feature": {
     "name": "Cowdi English",
     "description": "Học tiếng Anh 5 phút mỗi ngày cùng thú cưng: hơn 7.800 từ có tranh minh hoạ và 221 bài học, từ mất gốc tới IELTS, TOEIC.",
-    "button": "Mở cowdi.net",
-    "url": "https://cowdi.net"
+    "button": "cowdi.net",
+    "url": "https://cowdi.net",
+    "descriptionEn": "Learn English 5 minutes a day with a pet: over 7,800 illustrated words and 221 lessons, from zero to IELTS and TOEIC."
   },
   "projects": [
-    { "name": "Cowdi Dict", "pet": "cow_super", "tint": "green", "tag": "JavaScript", "description": "Bôi đen chữ là có nghĩa, phát âm và mẹo nhớ.", "url": "https://cowdi.net/cowdi-dict" },
-    { "name": "CUSC-AR", "pet": "draco", "tint": "gold", "tag": "Three.js", "description": "Quét ảnh là khủng long 3D hiện ra, khỏi cài app.", "url": "https://github.com/o0WhiteFox0o/CUSC-AR" },
-    { "name": "Balatro Clone", "pet": "pumpkin", "tint": "purple", "tag": "Unity, C#", "description": "Game xếp bài poker qua từng vòng Blind.", "url": "https://github.com/o0WhiteFox0o/balatro-clone-unity" },
-    { "name": "Leather Material", "pet": "ginseng", "tint": "pink", "tag": "Blender, Python", "description": "Add-on tạo chất liệu da, khỏi cần ảnh texture.", "url": "https://github.com/o0WhiteFox0o/leatherMaterial" }
+    {
+      "name": "Cowdi Dict",
+      "pet": "cow_super",
+      "tint": "green",
+      "tag": "JavaScript",
+      "description": "Bôi đen chữ là có nghĩa, phát âm và mẹo nhớ.",
+      "url": "https://cowdi.net/cowdi-dict",
+      "descriptionEn": "Select a word, get its meaning, sound and a memory tip."
+    },
+    {
+      "name": "CUSC-AR",
+      "pet": "draco",
+      "tint": "gold",
+      "tag": "Three.js",
+      "description": "Quét ảnh là khủng long 3D hiện ra, khỏi cài app.",
+      "url": "https://github.com/o0WhiteFox0o/CUSC-AR",
+      "descriptionEn": "Scan a picture, meet a 3D dinosaur. No app needed."
+    },
+    {
+      "name": "Balatro Clone",
+      "pet": "pumpkin",
+      "tint": "purple",
+      "tag": "Unity, C#",
+      "description": "Game xếp bài poker qua từng vòng Blind.",
+      "url": "https://github.com/o0WhiteFox0o/balatro-clone-unity",
+      "descriptionEn": "Build poker hands and beat each Blind."
+    },
+    {
+      "name": "Leather Material",
+      "pet": "ginseng",
+      "tint": "pink",
+      "tag": "Blender, Python",
+      "description": "Add-on tạo chất liệu da, khỏi cần ảnh texture.",
+      "url": "https://github.com/o0WhiteFox0o/leatherMaterial",
+      "descriptionEn": "Blender add-on for leather, no image textures."
+    }
   ],
-  "footer": { "title": "Cảm ơn đã ghé nha!", "text": "Rảnh thì qua cowdi.net nuôi bò với tụi mình.", "url": "https://cowdi.net" }
+  "footer": {
+    "title": "Cảm ơn đã ghé nha!",
+    "text": "Rảnh thì qua cowdi.net nuôi bò với tụi mình.",
+    "url": "https://cowdi.net",
+    "textEn": "Got a minute? Come raise a cow with us at cowdi.net."
+  },
+  "roleEn": "I build web apps, games and 3D tools"
 }
