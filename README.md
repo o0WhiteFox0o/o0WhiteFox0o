@@ -40,5 +40,5 @@
 </p>
 
 <p align="center">
-  <a href="https://cowdi.net"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg"><img src="profile/cards/footer-light.svg" alt="Cảm ơn đã ghé nha! Rảnh thì qua cowdi.net nuôi bò với tụi mình. Got a minute? Come raise a cow with us at cowdi.net." width="100%"></picture></a>
+  <a href="https://cowdi.net"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg"><img src="profile/cards/footer-light.svg" alt="Cảm ơn đã ghé nha! Rảnh thì qua cowdi.net nuôi bò với tụi mình. Come raise a cow at cowdi.net." width="100%"></picture></a>
 </p>
