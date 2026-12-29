@@ -106,40 +106,40 @@
   },
   "projects": [
     {
-      "name": "Cowdi Dict",
-      "pet": "cow_super",
-      "tint": "green",
-      "tag": "JavaScript",
-      "description": "Bôi đen chữ là có nghĩa, phát âm và mẹo nhớ.",
-      "url": "https://cowdi.net/cowdi-dict",
-      "descriptionEn": "Select a word, get its meaning, sound and a memory tip."
-    },
-    {
       "name": "CUSC-AR",
       "pet": "draco",
-      "tint": "gold",
       "tag": "Three.js",
       "description": "Quét ảnh là khủng long 3D hiện ra, khỏi cài app.",
       "url": "https://github.com/o0WhiteFox0o/CUSC-AR",
-      "descriptionEn": "Scan a picture, meet a 3D dinosaur. No app needed."
+      "descriptionEn": "Scan a picture, meet a 3D dinosaur. No app needed.",
+      "scene": "p_dino"
     },
     {
       "name": "Balatro Clone",
       "pet": "pumpkin",
-      "tint": "purple",
       "tag": "Unity, C#",
       "description": "Game xếp bài poker qua từng vòng Blind.",
       "url": "https://github.com/o0WhiteFox0o/balatro-clone-unity",
-      "descriptionEn": "Build poker hands and beat each Blind."
+      "descriptionEn": "Build poker hands and beat each Blind.",
+      "scene": "p_card"
+    },
+    {
+      "name": "Back To The Village",
+      "pet": "cow_eat",
+      "scene": "p_village",
+      "tag": "Unity, C#",
+      "description": "Game bỏ phố về quê: trồng cây, câu cá, nấu ăn.",
+      "descriptionEn": "Leave the city: farm, fish and cook in a village.",
+      "url": "https://github.com/o0WhiteFox0o/BackToTheVillage"
     },
     {
       "name": "Leather Material",
       "pet": "ginseng",
-      "tint": "pink",
       "tag": "Blender, Python",
       "description": "Add-on tạo chất liệu da, khỏi cần ảnh texture.",
       "url": "https://github.com/o0WhiteFox0o/leatherMaterial",
-      "descriptionEn": "Blender add-on for leather, no image textures."
+      "descriptionEn": "Blender add-on for leather, no image textures.",
+      "scene": "p_leather"
     }
   ],
   "footer": {
@@ -148,5 +148,16 @@
     "url": "https://cowdi.net",
     "textEn": "Come raise a cow at cowdi.net."
   },
-  "roleEn": "I build web apps, games and 3D tools"
+  "roleEn": "I build web apps, games and 3D tools",
+  "heading": {
+    "title": "Dự án nổi bật",
+    "titleEn": "Featured projects"
+  },
+  "dict": {
+    "name": "Cowdi Dict",
+    "description": "Bôi đen chữ trên trang web là có ngay nghĩa, phát âm và mẹo nhớ. Từ vừa tra tự vào sổ tay để ôn lại.",
+    "descriptionEn": "Select any word on a web page for its meaning, sound and a memory tip. It lands in your notebook for review.",
+    "button": "Xem Cowdi Dict",
+    "url": "https://cowdi.net/cowdi-dict"
+  }
 }

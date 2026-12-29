@@ -16,11 +16,9 @@ const MED = await fs.readFile(path.join(HERE, 'fonts/Mali-Medium.ttf'));
 
 const THEMES = {
   light: { card: '#FFF9EC', line: '#3F2716', ink: '#3F2716', soft: '#7A5C44', well: '#FFF0CC', tile: '#FFFFFF', green: '#4A7F27', leaf: '#7FBF4D',
-    grass: ['#E3CF9B', '#BFE09A', '#8FCB5C', '#5FA133', '#3B7420'], halo: '#FFF9EC',
-    tint: { green: '#D7EFC3', gold: '#FFE39A', purple: '#E3D6FA', pink: '#FFD3DF' } },
+    grass: ['#E3CF9B', '#BFE09A', '#8FCB5C', '#5FA133', '#3B7420'], halo: '#FFF9EC', pill: '#D7EFC3' },
   dark: { card: '#1D2340', line: '#5B6799', ink: '#FFF4D6', soft: '#B9C0E0', well: '#2A3258', tile: '#2A3258', green: '#A3D67A', leaf: '#7FBF4D',
-    grass: ['#414C80', '#3F6B4A', '#569A4C', '#7FC957', '#C3F08A'], halo: '#171C38',
-    tint: { green: '#2C4F3C', gold: '#574822', purple: '#433A73', pink: '#5E3450' } },
+    grass: ['#414C80', '#3F6B4A', '#569A4C', '#7FC957', '#C3F08A'], halo: '#171C38', pill: '#2C4F3C' },
 };
 const PINK = '#FF86A8';
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -98,7 +96,7 @@ await card('about', 880, 396, `${cfg.about.word}, ${cfg.about.kind}. ${cfg.about
   const css = `.key{animation:key 1.1s steps(2) infinite}@keyframes key{50%{transform:translateY(-3px)}}.w{animation:w 2.4s ease-out infinite}@keyframes w{0%{opacity:0}30%,70%{opacity:1}100%{opacity:0}}`;
   const senses = a.senses.map((x, i) => `<circle cx="54" cy="${137 + i * 62}" r="14" fill="${t.leaf}"/>${txt(54, 143.5 + i * 62, 18, i + 1, { fill: '#1F3310', w: 700, anchor: 'middle' })}${txt(80, 144 + i * 62, 21, x, { fill: t.ink })}${txt(80, 169 + i * 62, 17, a.sensesEn[i], { fill: t.soft })}`).join('');
   return { css, body: `${txt(40, 84, 50, a.word, { fill: t.ink, w: 700 })}${txt(148, 82, 23, a.ipa, { fill: t.soft })}
-<rect x="232" y="56" width="172" height="36" rx="18" fill="${t.tint.green}"/>${txt(318, 80.5, 19, a.kind, { fill: t.green, w: 700, anchor: 'middle' })}
+<rect x="232" y="56" width="172" height="36" rx="18" fill="${t.pill}"/>${txt(318, 80.5, 19, a.kind, { fill: t.green, w: 700, anchor: 'middle' })}
 <g transform="translate(66 0)" fill="none" stroke="${t.green}" stroke-width="3.5" stroke-linecap="round"><path d="M360 68h7l10-8v28l-10-8h-7z" fill="${t.green}" stroke-linejoin="round"/><path class="w" d="M386 67q6 7 0 14"/><path class="w" style="animation-delay:.3s" d="M393 61q11 13 0 26"/></g>
 ${senses}<rect x="40" y="258" width="6" height="56" rx="3" fill="${PINK}"/>${txt(60, 279, 20, a.example, { fill: t.ink })}${txt(60, 306, 17, a.exampleEn, { fill: t.soft })}
 <g class="key">${img('cow_desk', 588, 124, 268, 196)}</g>
@@ -185,13 +183,28 @@ ${txt(56, 82, 38, f.name, { fill: t.ink, w: 700 })}${wrap(f.description, 42).map
 <rect x="56" y="284" width="172" height="46" rx="23" fill="${t.leaf}" stroke="#2F5517" stroke-width="3"/>${txt(80, 314, 20, f.button, { fill: '#1F3310', w: 700 })}<path class="go" d="M198 299l8 8-8 8" fill="none" stroke="#1F3310" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
 <ellipse cx="712" cy="350" rx="112" ry="10" fill="#000" opacity=".22"/><g class="bob">${img('cow_leg', 596, 60, 232, 290)}</g>` };
 });
+const scene = (n, mode, w, h, dim) => `${img(n, 0, 0, w, h, 'preserveAspectRatio="xMidYMid slice"')}${mode === 'dark' ? `<rect width="${w}" height="${h}" fill="#141A3C" opacity="${dim}"/>` : ''}`;
+await card('heading', 880, 92, `${cfg.heading.title}. ${cfg.heading.titleEn}.`, () => ({
+  body: `<rect width="880" height="92" fill="#7FBF4D"/><g class="bob">${img('res_coin', 34, 22, 48, 48)}</g>${txt(100, 58, 34, cfg.heading.title, { fill: '#1F3310', w: 700 })}${txt(842, 57, 22, cfg.heading.titleEn, { fill: '#1F3310', w: 700, anchor: 'end' })}`,
+}));
+await card('dict', 880, 380, `${cfg.dict.name}: ${cfg.dict.description} ${cfg.dict.descriptionEn}`, (t, mode) => {
+  const f = cfg.dict;
+  return { css: `.go{animation:go 2s ease-in-out infinite}@keyframes go{50%{transform:translateX(5px)}}`, body: `${scene('library', mode, 880, 380, 0.5)}
+<g class="bob" style="animation-duration:4.5s"><rect x="40" y="24" width="308" height="332" rx="15" fill="#fff" stroke="${t.line}" stroke-width="3"/><clipPath id="pp"><rect x="42" y="26" width="304" height="328" rx="13"/></clipPath><image href="${art.dict_popup}" x="42" y="26" width="304" height="332" clip-path="url(#pp)" preserveAspectRatio="none"/></g>
+<rect x="386" y="28" width="466" height="324" rx="22" fill="${t.card}" stroke="${t.line}" stroke-width="3"/>
+${txt(414, 82, 38, f.name, { fill: t.ink, w: 700 })}${wrap(f.description, 37).map((l, i) => txt(414, 116 + i * 28, 20, l, { fill: t.ink })).join('')}${wrap(f.descriptionEn, 44).map((l, i) => txt(414, 204 + i * 24, 17, l, { fill: t.soft })).join('')}
+<rect x="414" y="284" width="222" height="46" rx="23" fill="${t.leaf}" stroke="#2F5517" stroke-width="3"/>${txt(438, 314, 20, f.button, { fill: '#1F3310', w: 700 })}<path class="go" d="M606 299l8 8-8 8" fill="none" stroke="#1F3310" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="bob">${img('cow_super', 712, 250, 130, 102)}</g>` };
+});
 for (const [i, p] of cfg.projects.entries()) {
-  await card(`project-${i}`, 434, 282, `${p.name}: ${p.description} ${p.descriptionEn}`, (t) => ({
-    body: `<path d="M286 0h154v290H252q-14-74 12-146t22-144z" fill="${t.tint[p.tint]}"/>
-<ellipse cx="350" cy="246" rx="54" ry="8" fill="#000" opacity=".16"/><g class="bob" style="animation-delay:-${i * 0.7}s">${img(p.pet, 276, 88, 148, 158)}</g>
-${txt(26, 50, 25, p.name, { fill: t.ink, w: 700 })}${wrap(p.description, 23).map((l, j) => txt(26, 84 + j * 25, 18.5, l, { fill: t.ink })).join('')}${wrap(p.descriptionEn, 26).map((l, j) => txt(26, 88 + wrap(p.description, 23).length * 25 + j * 21, 16, l, { fill: t.soft })).join('')}
-${txt(26, 256, 17, p.tag, { fill: t.green, w: 700 })}`,
-  }));
+  await card(`project-${i}`, 434, 372, `${p.name}: ${p.description} ${p.descriptionEn}`, (t, mode) => {
+    const vi = wrap(p.description, 40), w = p.tag.length * 9.4 + 30;
+    return { body: `${scene(p.scene, mode, 434, 196, 0.42)}
+<ellipse cx="217" cy="186" rx="66" ry="8" fill="#000" opacity=".25"/><g class="bob" style="animation-delay:-${i * 0.7}s">${img(p.pet, 117, 18, 200, 170)}</g>
+<rect y="196" width="434" height="180" fill="${t.card}"/><path d="M0 196h434" stroke="${t.line}" stroke-width="3"/>
+${txt(26, 238, 28, p.name, { fill: t.ink, w: 700 })}${vi.map((l, j) => txt(26, 268 + j * 24, 18.5, l, { fill: t.ink })).join('')}${wrap(p.descriptionEn, 47).map((l, j) => txt(26, 268 + vi.length * 24 + j * 21, 16, l, { fill: t.soft })).join('')}
+<rect x="16" y="16" width="${w}" height="32" rx="16" fill="${t.card}" stroke="${t.line}" stroke-width="2.5"/>${txt(16 + w / 2, 38, 16, p.tag, { fill: t.green, w: 700, anchor: 'middle' })}` };
+  });
 }
 
 /* ---------- 8. Chân trang ---------- */
@@ -211,9 +224,11 @@ const P = cfg.projects, block = (...a) => `<p align="center">\n  ${a.join('\n  '
 if (!process.env.CARDS_DIR) await fs.writeFile(path.join(ROOT, 'README.md'), [
   '<!-- File này do profile/render.mjs ghi ra. Muốn đổi nội dung thì sửa profile/config.json. -->\n',
   block(pic('header', `${cfg.name}. ${cfg.role}. ${cfg.roleEn}.`, '100%')),
-  block(pic('about', `${cfg.about.word}: ${cfg.about.senses.join(' ')} ${cfg.about.sensesEn.join(' ')}`, '100%')),
+  block(pic('heading', `${cfg.heading.title}. ${cfg.heading.titleEn}.`, '100%')),
   block(pic('feature', `${cfg.feature.name}: ${cfg.feature.description} ${cfg.feature.descriptionEn}`, '100%', cfg.feature.url)),
+  block(pic('dict', `${cfg.dict.name}: ${cfg.dict.description} ${cfg.dict.descriptionEn}`, '100%', cfg.dict.url)),
   ...[0, 2].map((i) => block(...[i, i + 1].filter((j) => P[j]).map((j) => pic(`project-${j}`, `${P[j].name}: ${P[j].description} ${P[j].descriptionEn}`, '49%', P[j].url)))),
+  block(pic('about', `${cfg.about.word}: ${cfg.about.senses.join(' ')} ${cfg.about.sensesEn.join(' ')}`, '100%')),
   block(pic('stack', 'Công nghệ hay dùng: ' + cfg.stack.map((x) => x[0]).join(', '), '100%')),
   block(pic('growth', 'Cowdi lớn theo số đóng góp trong năm. Cowdi grows with contributions.', '100%')),
   block(pic('pasture', 'Đồng cỏ đóng góp trong một năm. A year of contributions as a pasture.', '100%')),
